@@ -50,6 +50,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 12-13: 업무 시작 자리. 공용 막대(ai-dock.js)가 여기에 상담창을 그린다 */}
+      <div className="container-page pt-8"><div id="skai-here" /></div>
+
       {/* 마을 소개 */}
       <section className="container-page py-16">
         <h2 className="section-title">완도읍에서 가장 가까운 전복 생산자 마을</h2>
