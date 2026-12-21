@@ -44,7 +44,7 @@ export default function Home() {
           </div>
           <figure className="m-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img("mangnam-port-aerial-01.jpg")} alt="하늘에서 본 망남 포구와 마을" className="w-full aspect-[4/3] object-cover rounded-2xl shadow-sm ring-1 ring-sea-100" />
+            <img data-fx="zoom" src={img("mangnam-port-aerial-01.jpg")} alt="하늘에서 본 망남 포구와 마을" className="w-full aspect-[4/3] object-cover rounded-2xl shadow-sm ring-1 ring-sea-100" />
             <figcaption className="mt-2 text-xs text-sea-500">하늘에서 본 망남 포구와 마을</figcaption>
           </figure>
         </div>
@@ -88,7 +88,7 @@ export default function Home() {
           <p className="section-sub">주민이 직접 운영하며 소득과 일자리를 마을 안에 남기는 생활밀착형 사업입니다.</p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {businesses.map((b) => (
-              <Link key={b.href} href={b.href} className="card overflow-hidden hover:ring-sea-300 transition group">
+              <Link data-fx="zoom" key={b.href} href={b.href} className="card overflow-hidden hover:ring-sea-300 transition group">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img(b.photo)} alt={b.alt} className="-mx-6 -mt-6 mb-4 block w-[calc(100%+3rem)] max-w-none aspect-[16/9] object-cover" />
                 <div className="flex items-start gap-4">
@@ -135,7 +135,7 @@ export default function Home() {
       <section className="container-page pb-16">
         <h2 className="section-title">마을과 함께하는 방법</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          <div className="card overflow-hidden">
+          <div data-fx="zoom" className="card overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img("mangnam-beach-pano-01.jpg")} alt="망남 바닷가와 곶" className="-mx-6 -mt-6 mb-4 block w-[calc(100%+3rem)] max-w-none aspect-[16/9] object-cover" />
             <div className="text-2xl">🧹</div>
@@ -146,7 +146,7 @@ export default function Home() {
             </p>
             <Link href="/plogging" className="mt-4 inline-block text-sea-600 font-medium hover:text-sea-800">신청하기 →</Link>
           </div>
-          <div className="card overflow-hidden">
+          <div data-fx="zoom" className="card overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img("coop-sea-sun-01.jpg")} alt="햇빛이 반짝이는 바다" className="-mx-6 -mt-6 mb-4 block w-[calc(100%+3rem)] max-w-none aspect-[16/9] object-cover" />
             <div className="text-2xl">🌌</div>

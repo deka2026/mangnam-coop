@@ -30,6 +30,8 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <body>
+        {/* 12-21 공용 스크롤 효과 — 수화가 끝난 뒤(load) 붙인다 */}
+        <script dangerouslySetInnerHTML={{ __html: "addEventListener('load',function(){var f=document.createElement('script');f.src='https://sakyowon.co.kr/scroll-fx.js?v=20261221';document.body.appendChild(f)})" }} />
         <Sidebar />
 
         <div className="lg:ml-64">
