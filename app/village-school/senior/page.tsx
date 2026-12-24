@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "../../components/Icon";
 
 export const metadata: Metadata = {
   title: "푸른교실 · 양성과정 | 망남마을학교",
@@ -134,7 +135,7 @@ export default function Page() {
           <p className="text-sm text-teal-700/70">
             <Link href="/village-school" className="hover:text-teal-800">망남마을학교</Link>
             <span className="mx-1.5">›</span>
-            <span className="font-semibold text-teal-700">🧭 푸른교실 · 양성과정</span>
+            <span className="font-semibold text-teal-700"><Icon name="compass" className="mr-1 h-4 w-4 align-[-2px]" />푸른교실 · 양성과정</span>
           </p>
           <h1 className="mt-3 section-title text-teal-800">푸른교실 — 두 개의 양성과정</h1>
           <p className="mt-3 text-xl font-semibold text-teal-700">가르치는 사람, 이끄는 사람</p>
@@ -145,10 +146,10 @@ export default function Page() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#coach" className="inline-flex items-center justify-center rounded-md bg-teal-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-teal-700">
-              🏄 강사양성 과정 (9/12~13)
+              <Icon name="surf" className="mr-2 h-5 w-5" />강사양성 과정 (9/12~13)
             </a>
             <a href="#consultant" className="inline-flex items-center justify-center rounded-md border border-teal-600 px-5 py-2.5 font-medium text-teal-700 transition-colors hover:bg-teal-100">
-              ☀️ 컨설턴트 양성 교육 (9/19~20)
+              <Icon name="sun" className="mr-2 h-5 w-5" />컨설턴트 양성 교육 (9/19~20)
             </a>
           </div>
         </div>
@@ -224,7 +225,7 @@ export default function Page() {
       <section id="apply" className="container-page py-14 pb-20 scroll-mt-8">
         <h2 className="section-title text-2xl sm:text-3xl text-teal-800">과정 신청</h2>
         <div className="mt-8 card bg-teal-50 ring-teal-200">
-          <h3 className="font-bold text-teal-800 text-lg">✅ 신청이 완료되었습니다</h3>
+          <h3 className="flex items-center gap-2 font-bold text-teal-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-teal-600" />신청이 완료되었습니다</h3>
           <p className="mt-2 text-sm leading-relaxed text-sea-800">
             푸른교실 두 과정(스킴보드 강사양성 9/12~13 · 햇빛소득마을 컨설턴트 9/19~20)의
             신청 접수가 완료되었습니다. 참가자분들께는 과정 안내를 개별 연락드립니다.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { img } from "../img";
+import { IconBadge } from "../components/Icon";
 
 export const metadata: Metadata = {
   title: "고향사랑기부 | 망남마을협동조합",
@@ -28,17 +29,17 @@ export default function Page() {
       <section className="container-page py-14">
         <div className="grid gap-6 sm:grid-cols-3">
           <div className="card">
-            <div className="text-2xl">🧾</div>
+            <IconBadge name="receipt" />
             <h2 className="mt-2 font-bold text-sea-800">세액공제</h2>
             <p className="mt-1 text-sm text-sea-700">연간 기부금 10만원까지 전액, 초과분은 일정 비율 세액공제(관련 법령 기준).</p>
           </div>
           <div className="card">
-            <div className="text-2xl">🎁</div>
+            <IconBadge name="gift" />
             <h2 className="mt-2 font-bold text-sea-800">답례품</h2>
             <p className="mt-1 text-sm text-sea-700">기부액의 일정 범위 내에서 망남 전복 등 지역 답례품을 받습니다.</p>
           </div>
           <div className="card">
-            <div className="text-2xl">🏘️</div>
+            <IconBadge name="village" />
             <h2 className="mt-2 font-bold text-sea-800">마을에 쓰임</h2>
             <p className="mt-1 text-sm text-sea-700">모인 기부금은 마을공동체 사업의 재원으로 투명하게 운영됩니다.</p>
           </div>

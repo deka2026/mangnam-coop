@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { img } from "../img";
 import ParticipateForm from "../components/ParticipateForm";
+import Icon from "../components/Icon";
 
 export const metadata: Metadata = {
   title: "플로깅 신청 | 망남마을협동조합",
@@ -14,7 +15,7 @@ export default function Page() {
       <section className="border-b border-sea-100 bg-sea-50">
         <div className="container-page py-14">
           <p className="font-semibold text-sea-600">참여 · 플로깅</p>
-          <h1 className="mt-2 section-title text-3xl">🧹 망남 바닷가 플로깅</h1>
+          <h1 className="mt-2 section-title flex items-center gap-3 text-3xl"><Icon name="broom" className="h-8 w-8 text-sea-500" />망남 바닷가 플로깅</h1>
           <p className="section-sub">
             플로깅은 걷거나 뛰면서 쓰레기를 줍는 활동입니다. 전복의 마을 망남의 해변을
             걸으며 바다 쓰레기를 줍고, 마을과 바다를 함께 돌봅니다. 주민·방문객 누구나

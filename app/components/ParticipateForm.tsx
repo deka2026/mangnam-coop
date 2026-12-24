@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "./Icon";
 
 /* 참여 프로그램(플로깅·별달물멍 등) 공용 신청 폼.
    자체서버 /api/applications 로 저장되며, 접수 즉시 운영진 텔레그램 알림방으로 전달된다. */
@@ -61,7 +62,7 @@ export default function ParticipateForm({
   if (state === "done") {
     return (
       <div className="card bg-sea-50 ring-sea-200">
-        <h3 className="font-bold text-sea-800 text-lg">✅ 신청이 접수되었습니다</h3>
+        <h3 className="flex items-center gap-2 font-bold text-sea-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-sea-600" />신청이 접수되었습니다</h3>
         <p className="mt-2 text-sm text-sea-700">
           운영진에게 실시간으로 전달되었습니다. 확인 후 남겨주신 연락처로 안내드리겠습니다.
         </p>

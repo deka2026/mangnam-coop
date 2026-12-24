@@ -1,6 +1,7 @@
 "use client";
 
 import { fileSize, fileUrl } from "../lib/api";
+import Icon from "./Icon";
 
 /** 본문: 줄바꿈 유지, '- ' 로 시작하는 줄은 목록. */
 export function Body({ text }: { text: string }) {
@@ -44,7 +45,7 @@ export function Attachments({ items }: { items: { file_id: string; name: string;
       {items.map((a) => (
         <li key={a.file_id}>
           <a href={fileUrl(a.file_id)} className="inline-flex items-center gap-1 rounded-full bg-sea-50 px-3 py-1 text-sm text-sea-700 ring-1 ring-sea-100 hover:bg-sea-100">
-            📎 {a.name} {a.size ? <span className="text-xs text-sea-400">{fileSize(a.size)}</span> : null}
+            <Icon name="clip" className="h-4 w-4" /> {a.name} {a.size ? <span className="text-xs text-sea-400">{fileSize(a.size)}</span> : null}
           </a>
         </li>
       ))}

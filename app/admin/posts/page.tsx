@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import AdminShell, { ComboInput, Field, inputCls, Notice, useAdmin } from "../AdminShell";
 import { api, FileRef, fileSize, fileUrl, fmtDate, Metric, Post, uploadFile } from "../../lib/api";
+import Icon from "../../components/Icon";
 
 type Board = "disclosure" | "performance";
 const BOARD_LABEL: Record<Board, string> = { disclosure: "경영공시", performance: "실적 자료" };
@@ -186,7 +187,7 @@ function Posts() {
                     <input value={m.value} onChange={(e) => setMetric(i, { value: e.target.value })} placeholder="값" className={`${inputCls.replace("mt-1 ", "")} text-right`} />
                     <input value={m.unit} onChange={(e) => setMetric(i, { unit: e.target.value })} placeholder="단위" className={inputCls.replace("mt-1 ", "")} />
                     <input value={m.note ?? ""} onChange={(e) => setMetric(i, { note: e.target.value })} placeholder="비고 (예: 전월 대비 +12%)" className={inputCls.replace("mt-1 ", "")} />
-                    <button type="button" onClick={() => setDraft({ ...draft, metrics: draft.metrics.filter((_, j) => j !== i) })} className="px-2 text-red-500">✕</button>
+                    <button type="button" onClick={() => setDraft({ ...draft, metrics: draft.metrics.filter((_, j) => j !== i) })} className="px-2 text-red-500"><Icon name="close" className="h-3.5 w-3.5 align-[-2px]" label="지우기" /></button>
                   </div>
                 ))}
                 <button type="button" onClick={() => setDraft({ ...draft, metrics: [...draft.metrics, { label: "", value: "", unit: "" }] })} className="btn-outline px-3 py-1.5 text-xs">
@@ -207,7 +208,7 @@ function Posts() {
                     <li key={a.file_id} className="flex items-center gap-1 rounded-full bg-sea-50 px-3 py-1 text-sea-700 ring-1 ring-sea-100">
                       <a href={fileUrl(a.file_id, true)} className="hover:underline">{a.name}</a>
                       <span className="text-sea-400">{fileSize(a.size)}</span>
-                      <button type="button" onClick={() => setDraft({ ...draft, attachments: draft.attachments.filter((x) => x.file_id !== a.file_id) })} className="ml-1 text-red-500">✕</button>
+                      <button type="button" onClick={() => setDraft({ ...draft, attachments: draft.attachments.filter((x) => x.file_id !== a.file_id) })} className="ml-1 text-red-500"><Icon name="close" className="h-3.5 w-3.5 align-[-2px]" label="지우기" /></button>
                     </li>
                   ))}
                 </ul>

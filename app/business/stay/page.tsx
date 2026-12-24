@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { img } from "../../img";
 import Link from "next/link";
 import StayForm from "./StayForm";
+import Icon from "../../components/Icon";
 
 export const metadata: Metadata = {
   title: "별달물멍잠자리 | 망남마을협동조합",
@@ -15,7 +16,7 @@ export default function Page() {
       <section className="bg-sea-50 border-b border-sea-100">
         <div className="container-page py-16">
           <p className="text-sea-600 font-semibold">마을 사업</p>
-          <h1 className="mt-2 section-title">🌌 별달물멍잠자리</h1>
+          <h1 className="mt-2 section-title flex items-center gap-3"><Icon name="night" className="h-8 w-8 text-sea-500 sm:h-9 sm:w-9" />별달물멍잠자리</h1>
           <p className="section-sub">
             별멍·달멍·물멍 하다가 그대로 하룻밤 자고 가세요. 마을의 빈집을 협동조합이
             정비한 망남의 숙소입니다. 하룻밤도, 여러 날도, 한 달 살기도 — 머무는 만큼만
@@ -27,7 +28,7 @@ export default function Page() {
             <figcaption className="mt-2 text-xs text-sea-500">노을빛이 드는 망남 바다의 어선 (숙소 사진은 준비 중입니다)</figcaption>
           </figure>
           <div className="mt-5">
-            <Link href="/mulmeong" className="btn-outline">🌌 별달물멍 스팟예약 →</Link>
+            <Link href="/mulmeong" className="btn-outline"><Icon name="night" className="mr-2 h-5 w-5" />별달물멍 스팟예약 →</Link>
           </div>
         </div>
       </section>

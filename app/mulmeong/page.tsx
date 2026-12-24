@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ParticipateForm from "../components/ParticipateForm";
+import Icon from "../components/Icon";
 
 export const metadata: Metadata = {
   title: "별달물멍 스팟예약 | 망남마을협동조합",
@@ -13,7 +14,7 @@ export default function Page() {
       <section className="border-b border-sea-100 bg-sea-50">
         <div className="container-page py-14">
           <p className="font-semibold text-sea-600">참여 · 별달물멍</p>
-          <h1 className="mt-2 section-title text-3xl">🌌 별달물멍 스팟예약</h1>
+          <h1 className="mt-2 section-title flex items-center gap-3 text-3xl"><Icon name="night" className="h-8 w-8 text-sea-500" />별달물멍 스팟예약</h1>
           <p className="section-sub">
             별멍, 달멍, 물멍 — 망남의 밤바다는 불빛이 적어 별과 달이 잘 보입니다.
             바다를 바라보며 아무것도 하지 않을 자유를 누릴 수 있는 마을의 조용한

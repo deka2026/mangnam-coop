@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { img } from "./img";
+import Icon, { IconBadge, type IconName } from "./components/Icon";
 
-const businesses = [
+const businesses: { href: string; icon: IconName; photo: string; alt: string; title: string; desc: string }[] = [
   {
     href: "/business/village-store",
-    icon: "🍚",
+    icon: "utensils",
     photo: "mangnam-abalone-hands-01.jpg",
     alt: "망남 앞바다 수산물 손질",
     title: "마을식당·편의점",
@@ -12,7 +13,7 @@ const businesses = [
   },
   {
     href: "/business/stay",
-    icon: "🌌",
+    icon: "night",
     photo: "coop-port-night-01.jpg",
     alt: "불빛이 비치는 밤바다 포구",
     title: "별달물멍잠자리",
@@ -66,17 +67,17 @@ export default function Home() {
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <div className="card">
-            <div className="text-2xl">🐚</div>
+            <IconBadge name="shell" />
             <h3 className="mt-2 font-bold text-sea-800">전복 생산자 마을</h3>
             <p className="mt-1 text-sm text-sea-700">오랜 전복 양식 전통과 공동체 의지를 기반으로 합니다.</p>
           </div>
           <div className="card">
-            <div className="text-2xl">📍</div>
+            <IconBadge name="pin" />
             <h3 className="mt-2 font-bold text-sea-800">완도읍 인접</h3>
             <p className="mt-1 text-sm text-sea-700">여객터미널 5분 거리의 지리적 이점을 가진 생활권입니다.</p>
           </div>
           <div className="card">
-            <div className="text-2xl">🌊</div>
+            <IconBadge name="wave" />
             <h3 className="mt-2 font-bold text-sea-800">관광 자원</h3>
             <p className="mt-1 text-sm text-sea-700">완도타워·동망산 생태길·큰개머리 등 체류형 관광 잠재력.</p>
           </div>
@@ -94,7 +95,7 @@ export default function Home() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img(b.photo)} alt={b.alt} className="-mx-6 -mt-6 mb-4 block w-[calc(100%+3rem)] max-w-none aspect-[16/9] object-cover" />
                 <div className="flex items-start gap-4">
-                  <span className="text-3xl">{b.icon}</span>
+                  <IconBadge name={b.icon} />
                   <div>
                     <h3 className="font-bold text-sea-900 group-hover:text-sea-600">{b.title} →</h3>
                     <p className="mt-1 text-sm text-sea-700">{b.desc}</p>
@@ -121,11 +122,16 @@ export default function Home() {
             청년 프로그램 파란교실 1기(10/12~10/15, 3박 4일)를 마쳤습니다. 다음 기수 소식은 마을학교 안내로 알려 드립니다.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs">
-            {["🌱 연두교실 · 청소년", "🌊 파란교실 · 청년", "🧭 푸른교실 · 장년"].map((t) => (
+            {([
+              ["sprout", "연두교실 · 청소년"],
+              ["wave", "파란교실 · 청년"],
+              ["compass", "푸른교실 · 장년"],
+            ] as [IconName, string][]).map(([icon, t]) => (
               <span
                 key={t}
-                className="rounded-full bg-white px-3 py-1 font-medium text-sea-700 ring-1 ring-sea-200"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 font-medium text-sea-700 ring-1 ring-sea-200"
               >
+                <Icon name={icon} className="h-4 w-4 text-sea-500" />
                 {t}
               </span>
             ))}
@@ -140,7 +146,7 @@ export default function Home() {
           <div data-fx="zoom" className="card overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img("mangnam-beach-pano-01.jpg")} alt="망남 바닷가와 곶" className="-mx-6 -mt-6 mb-4 block w-[calc(100%+3rem)] max-w-none aspect-[16/9] object-cover" />
-            <div className="text-2xl">🧹</div>
+            <IconBadge name="broom" />
             <h3 className="mt-2 font-bold text-sea-800">플로깅 신청</h3>
             <p className="mt-1 text-sm text-sea-700">
               망남 해변을 걸으며 쓰레기를 줍는 플로깅. 마을과 바다를 함께 돌보는
@@ -151,7 +157,7 @@ export default function Home() {
           <div data-fx="zoom" className="card overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img("coop-sea-sun-01.jpg")} alt="햇빛이 반짝이는 바다" className="-mx-6 -mt-6 mb-4 block w-[calc(100%+3rem)] max-w-none aspect-[16/9] object-cover" />
-            <div className="text-2xl">🌌</div>
+            <IconBadge name="night" />
             <h3 className="mt-2 font-bold text-sea-800">별달물멍 스팟예약</h3>
             <p className="mt-1 text-sm text-sea-700">
               별멍·달멍·물멍 — 불빛 적은 망남의 밤바다에서 아무것도 하지 않을 자유를.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { api, AUTH_ME, Categories, getKey, setKey } from "../lib/api";
+import Icon, { type IconName } from "../components/Icon";
 
 type AdminState = {
   name: string;
@@ -20,12 +21,12 @@ export function useAdmin(): AdminState {
   return ctx;
 }
 
-export const ADMIN_TABS = [
-  { href: "/admin", label: "현황", icon: "🏠" },
-  { href: "/admin/ledger", label: "월별 회계", icon: "📒" },
-  { href: "/admin/meetings", label: "회의록", icon: "📝" },
-  { href: "/admin/documents", label: "문서 보관", icon: "🗄️" },
-  { href: "/admin/posts", label: "공시·실적 게시", icon: "📢" },
+export const ADMIN_TABS: { href: string; label: string; icon: IconName }[] = [
+  { href: "/admin", label: "현황", icon: "home" },
+  { href: "/admin/ledger", label: "월별 회계", icon: "ledger" },
+  { href: "/admin/meetings", label: "회의록", icon: "pencil" },
+  { href: "/admin/documents", label: "문서 보관", icon: "archive" },
+  { href: "/admin/posts", label: "공시·실적 게시", icon: "megaphone" },
 ];
 
 const FALLBACK_CATEGORIES: Categories = {
@@ -100,7 +101,7 @@ export default function AdminShell({
               (그 화면은 확인 절차가 따로라 로그인 전에도 보이게 한다). */}
           <p className="mt-3 text-sm">
             <Link href="/village-school/admin" rel="nofollow" className="inline-flex min-h-[44px] items-center text-sea-700 underline hover:text-sea-900">
-              🎓 마을학교 신청 관리로 가기 →
+              <Icon name="school" className="mr-1.5 h-4 w-4" />마을학교 신청 관리로 가기 →
             </Link>
           </p>
           {state && (
@@ -115,7 +116,7 @@ export default function AdminShell({
                       : "bg-white text-sea-700 ring-sea-200 hover:bg-sea-100"
                   }`}
                 >
-                  {t.icon} {t.label}
+                  <Icon name={t.icon} className="mr-1.5 h-4 w-4 align-[-2px]" />{t.label}
                 </Link>
               ))}
               <span className="ml-auto flex items-center gap-3 text-xs text-sea-600">

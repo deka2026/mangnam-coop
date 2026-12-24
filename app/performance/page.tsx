@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { api, ApiError, fmtDate, monthLabel, Post, PublicFinance, won } from "../lib/api";
 import { Attachments, Body } from "../components/PostView";
+import Icon from "../components/Icon";
 
 function FinanceChart({ data }: { data: PublicFinance }) {
   const max = Math.max(1, ...data.months.map((m) => Math.max(m.income, m.expense)));
@@ -164,7 +165,7 @@ export default function PerformancePage() {
                       {p.category && <span className="rounded bg-sea-50 px-2 py-0.5 text-sea-700">{p.category}</span>}
                       {p.period && <span>{p.period}</span>}
                       <span>게시 {fmtDate(p.published_at)}</span>
-                      {p.attachments.length > 0 && <span>📎 {p.attachments.length}</span>}
+                      {p.attachments.length > 0 && <span className="inline-flex items-center gap-0.5"><Icon name="clip" className="h-3.5 w-3.5" label="첨부" />{p.attachments.length}</span>}
                     </div>
                     <p className="mt-1 font-semibold text-sea-900">{p.title}</p>
                     {p.summary && <p className="mt-1 text-sm text-sea-700">{p.summary}</p>}

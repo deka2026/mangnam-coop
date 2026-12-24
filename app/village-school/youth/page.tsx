@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DAYS } from "../data";
+import Icon, { IconBadge, type IconName } from "../../components/Icon";
 
 export const metadata: Metadata = {
   title: "파란교실 (청년) | 망남마을학교",
@@ -8,19 +9,19 @@ export const metadata: Metadata = {
     "섬과 함께 3박 4일. 청년을 위한 완도 망남마을의 회복·커뮤니티·취창업 평생교육 프로그램.",
 };
 
-const PILLARS = [
+const PILLARS: { icon: IconName; title: string; body: string }[] = [
   {
-    icon: "🌊",
+    icon: "wave",
     title: "회복",
     body: "도시에서 멀리 떨어진 완도의 섬마을. 도시의 일상과 완전히 분리된 4일을 만듭니다. 혼자 있어도 되는 시간이 매일 있습니다.",
   },
   {
-    icon: "🤝",
+    icon: "users",
     title: "커뮤니티 활동력",
     body: "마을을 함께 걷고 밥을 같이 지은 뒤에야, 저녁 밥상에서 네 가지 질문(좋아하는 것·잘하는 것·못하는 것·하기 싫은 것)으로 가볍게 시작합니다.",
   },
   {
-    icon: "🧭",
+    icon: "compass",
     title: "취창업 역량",
     body: "팀이 원하는 것을 AI로 직접 만들어 봅니다. 온라인 셀러 교육 등 차려진 교육을 선택해서 배웁니다. 배움은 \"이런 일자리가 필요하다\" 네트워크 파티로 이어집니다.",
   },
@@ -44,7 +45,7 @@ export default function Page() {
           <p className="text-sm text-sea-500">
             <Link href="/village-school" className="hover:text-sea-800">망남마을학교</Link>
             <span className="mx-1.5">›</span>
-            <span className="font-semibold text-sea-700">🌊 파란교실 · 청년</span>
+            <span className="font-semibold text-sea-700"><Icon name="wave" className="mr-1 h-4 w-4 align-[-2px]" />파란교실 · 청년</span>
           </p>
           <p className="mt-3 text-sea-600 font-semibold">망남마을학교 · 평생교육 프로그램</p>
           <h1 className="mt-2 section-title">
@@ -95,7 +96,7 @@ export default function Page() {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {PILLARS.map((p) => (
             <div key={p.title} className="card">
-              <div className="text-2xl">{p.icon}</div>
+              <IconBadge name={p.icon} />
               <h3 className="mt-2 font-bold text-sea-800">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-sea-700">{p.body}</p>
             </div>
@@ -169,7 +170,7 @@ export default function Page() {
                         <p className="mt-0.5 text-sm leading-relaxed text-sea-700">{s.desc}</p>
                       )}
                       {s.place && (
-                        <p className="mt-0.5 text-xs text-sea-500">📍 {s.place}</p>
+                        <p className="mt-0.5 text-xs text-sea-500"><Icon name="pin" className="mr-1 h-3.5 w-3.5 align-[-2px]" label="장소" />{s.place}</p>
                       )}
                     </div>
                   </li>
@@ -251,7 +252,7 @@ export default function Page() {
         </p>
 
         <div className="mt-8 card bg-sea-50 ring-sea-200">
-          <h3 className="font-bold text-sea-800 text-lg">✅ 1기 신청 접수가 끝났습니다</h3>
+          <h3 className="flex items-center gap-2 font-bold text-sea-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-sea-600" />1기 신청 접수가 끝났습니다</h3>
           <p className="mt-2 text-sm leading-relaxed text-sea-800">
             파란교실 1기(10/12~10/15, 3박 4일) 과정을 마쳤습니다.
             다음 기수 소식은 마을학교 안내를 통해 알려 드리겠습니다.

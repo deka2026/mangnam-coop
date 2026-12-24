@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { img } from "../img";
+import { IconBadge, type IconName } from "../components/Icon";
 
 export const metadata: Metadata = {
   title: "망남마을학교 | 망남마을협동조합",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 const CLASSROOMS = [
   {
     href: "/village-school/teen",
-    icon: "🌱",
+    icon: "sprout" as IconName,
+    iconTone: "bg-lime-100 text-lime-700",
     name: "연두교실",
     target: "청소년",
     tone: "새싹처럼, 처음",
@@ -26,7 +28,8 @@ const CLASSROOMS = [
   },
   {
     href: "/village-school/youth",
-    icon: "🌊",
+    icon: "wave" as IconName,
+    iconTone: "bg-white text-sea-600",
     name: "파란교실",
     target: "청년",
     tone: "다시, 나에게로",
@@ -40,7 +43,8 @@ const CLASSROOMS = [
   },
   {
     href: "/village-school/senior",
-    icon: "🧭",
+    icon: "compass" as IconName,
+    iconTone: "bg-teal-100 text-teal-700",
     name: "푸른교실",
     target: "장년",
     tone: "이제, 이끄는 사람",
@@ -86,7 +90,7 @@ export default function Page() {
               className={`card group flex flex-col ring-1 transition ${c.wrap}`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-3xl">{c.icon}</span>
+                <IconBadge name={c.icon} className={c.iconTone} />
                 <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.pill}`}>
                   {c.status}
                 </span>

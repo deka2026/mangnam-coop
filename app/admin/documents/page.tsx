@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import AdminShell, { ComboInput, Field, inputCls, Notice, useAdmin } from "../AdminShell";
 import { api, Doc, fileSize, fileUrl, fmtDate, uploadFile } from "../../lib/api";
+import Icon from "../../components/Icon";
 
 type Draft = {
   id?: string;
@@ -123,8 +124,8 @@ function Documents() {
                 {uploading && <span className="text-xs text-sea-600">올리는 중…</span>}
                 {draft.file_id && (
                   <span className="rounded-full bg-sea-50 px-3 py-1 text-xs text-sea-700 ring-1 ring-sea-100">
-                    📎 {draft.file_name}
-                    <button type="button" onClick={() => setDraft({ ...draft, file_id: "", file_name: "" })} className="ml-2 text-red-500">✕</button>
+                    <Icon name="clip" className="mr-1 h-3.5 w-3.5 align-[-2px]" />{draft.file_name}
+                    <button type="button" onClick={() => setDraft({ ...draft, file_id: "", file_name: "" })} className="ml-2 text-red-500"><Icon name="close" className="h-3.5 w-3.5 align-[-2px]" label="지우기" /></button>
                   </span>
                 )}
               </div>
@@ -171,7 +172,7 @@ function Documents() {
             <ul className="mt-2 divide-y divide-sea-100 rounded-xl bg-white ring-1 ring-sea-100">
               {grouped[c].map((d) => (
                 <li key={d.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
-                  <span className="text-lg">{d.file ? "📄" : "🔗"}</span>
+                  <Icon name={d.file ? "file" : "link"} className="h-5 w-5 text-sea-500" />
                   <div className="min-w-0 flex-1">
                     <p className="font-medium text-sea-900">
                       {d.file ? (

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { api, ApiError, fmtDate, Post, PublicMeeting } from "../lib/api";
 import { Attachments, Body } from "../components/PostView";
+import Icon from "../components/Icon";
 
 function PostDetail({ id, onBack }: { id: string; onBack: () => void }) {
   const [post, setPost] = useState<Post | null>(null);
@@ -162,7 +163,7 @@ function DisclosureInner() {
                     <div className="flex flex-wrap items-center gap-2 text-xs text-sea-500">
                       {p.period && <span className="rounded bg-sea-50 px-2 py-0.5 text-sea-700">{p.period}</span>}
                       <span>{fmtDate(p.published_at)}</span>
-                      {p.attachments.length > 0 && <span>📎 {p.attachments.length}</span>}
+                      {p.attachments.length > 0 && <span className="inline-flex items-center gap-0.5"><Icon name="clip" className="h-3.5 w-3.5" label="첨부" />{p.attachments.length}</span>}
                     </div>
                     <p className="mt-1 font-semibold text-sea-900">{p.title}</p>
                     {p.summary && <p className="mt-1 text-sm text-sea-700">{p.summary}</p>}

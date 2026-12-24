@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Sidebar from "./components/Sidebar";
+import Icon from "./components/Icon";
 import "./globals.css";
 
 // 공개 주소 — sakyowon.co.kr 아래 /mangnam-coop (next.config.js 의 basePath 와 같아야 한다)
@@ -90,8 +91,8 @@ export default function RootLayout({
             <div>
               <div className="font-semibold text-sea-800 mb-2">참여</div>
               <ul className="space-y-1">
-                <li><Link href="/plogging" className="hover:text-sea-900">🧹 플로깅 신청</Link></li>
-                <li><Link href="/mulmeong" className="hover:text-sea-900">🌌 별달물멍 스팟예약</Link></li>
+                <li><Link href="/plogging" className="hover:text-sea-900">플로깅 신청</Link></li>
+                <li><Link href="/mulmeong" className="hover:text-sea-900">별달물멍 스팟예약</Link></li>
                 <li><Link href="/contact" className="hover:text-sea-900">문의·제휴</Link></li>
               </ul>
             </div>
@@ -108,7 +109,7 @@ export default function RootLayout({
                 사업자등록번호 397-82-00424 · 사업 : 교육, 컨설팅, IT
               </span>
               <span className="flex flex-wrap items-center gap-3">
-                <a href="https://sakyowon.co.kr/" className="inline-flex items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900">🏠 사교원 관계 사이트</a>
+                <a href="https://sakyowon.co.kr/" className="inline-flex items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900"><Icon name="home" className="mr-1.5 h-4 w-4" />사교원 관계 사이트</a>
                 <span>지정기부금단체 등록 진행 중</span>
                 {/* 2026-12-24: 관리자 문 둘(마을학교 신청 관리·조합 운영관리)을 작은 「운영자」 고리 하나로.
                     마을학교 신청 관리(/village-school/admin)는 운영관리 화면 안에서 들어간다. */}

@@ -46,7 +46,7 @@ export default function Page() {
 
         <div className="mt-10 card bg-earth-50 ring-earth-200">
           <p className="text-sm text-sea-700">
-            📌 펀딩 오픈 일정과 참여 링크(플랫폼)는 프로젝트 준비가 마무리되는 대로 이 페이지에 공개합니다.
+            펀딩 오픈 일정과 참여 링크(플랫폼)는 프로젝트 준비가 마무리되는 대로 이 페이지에 공개합니다.
             제휴·투자 문의는 문의 페이지로 연락 주세요.
           </p>
         </div>

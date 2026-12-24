@@ -3,37 +3,40 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import Icon, { type IconName } from "./Icon";
 
-const sections = [
+type NavLink = { href: string; label: string; icon?: IconName };
+
+const sections: { title: string; links: NavLink[] }[] = [
   {
     title: "사업",
     links: [
-      { href: "/business/village-store", label: "마을식당·편의점" },
-      { href: "/business/stay", label: "🌌 별달물멍잠자리" },
+      { href: "/business/village-store", label: "마을식당·편의점", icon: "utensils" },
+      { href: "/business/stay", label: "별달물멍잠자리", icon: "night" },
     ],
   },
   {
     title: "마을학교",
     links: [
-      { href: "/village-school", label: "🎒 세 개의 교실" },
+      { href: "/village-school", label: "세 개의 교실", icon: "school" },
     ],
   },
   {
     title: "참여",
     links: [
-      { href: "/plogging", label: "🧹 플로깅 신청" },
+      { href: "/plogging", label: "플로깅 신청", icon: "broom" },
     ],
   },
   {
     title: "조합 운영",
     links: [
-      { href: "/disclosure", label: "📋 경영공시" },
-      { href: "/performance", label: "📈 사업 실적" },
+      { href: "/disclosure", label: "경영공시", icon: "clipboard" },
+      { href: "/performance", label: "사업 실적", icon: "chart" },
     ],
   },
   {
     title: "안내",
-    links: [{ href: "/contact", label: "문의·제휴" }],
+    links: [{ href: "/contact", label: "문의·제휴", icon: "message" }],
   },
   // 2026-11-27 사이드바 16→10줄: 교실 셋은 「세 개의 교실」 화면 안 카드로, 스팟예약은 잠자리 화면 안 단추로
 ];
@@ -65,7 +68,7 @@ export default function Sidebar() {
       {/* 모바일 상단바 */}
       <div className="lg:hidden sticky top-0 z-40 flex h-14 items-center justify-between border-b border-sea-100 bg-white/90 px-4 backdrop-blur">
         <Link href="/" className="flex items-center gap-2 font-bold text-sea-800">
-          <span className="text-xl">🌊</span>
+          <Icon name="wave" className="h-6 w-6 text-sea-600" />
           <span>망남마을협동조합</span>
         </Link>
         <button
@@ -73,7 +76,7 @@ export default function Sidebar() {
           onClick={() => setOpen(true)}
           className="flex h-11 w-11 items-center justify-center rounded-md text-sea-700 hover:bg-sea-50"
         >
-          <span className="text-xl">☰</span>
+          <Icon name="menu" className="h-6 w-6" />
         </button>
       </div>
 
@@ -97,7 +100,7 @@ export default function Sidebar() {
             onClick={() => setOpen(false)}
             className="flex items-center gap-2 font-bold text-sea-900"
           >
-            <span className="text-2xl">🌊</span>
+            <Icon name="wave" className="h-7 w-7 text-sea-600" />
             <span className="leading-tight">망남마을<br />협동조합</span>
           </Link>
           <button
@@ -105,13 +108,14 @@ export default function Sidebar() {
             onClick={() => setOpen(false)}
             className="flex h-11 w-11 items-center justify-center rounded-md text-sea-600 hover:bg-sea-50 lg:hidden"
           >
-            ✕
+            <Icon name="close" className="h-5 w-5" />
           </button>
         </div>
 
         <nav className="space-y-4">
           <Link href="/" onClick={() => setOpen(false)} className={linkClass("/")}>
-            🏠 홈
+            <Icon name="home" className="mr-2 h-[18px] w-[18px]" />
+            홈
           </Link>
           {sections.map((sec) => (
             <div key={sec.title}>
@@ -125,6 +129,7 @@ export default function Sidebar() {
                   onClick={() => setOpen(false)}
                   className={linkClass(l.href)}
                 >
+                  {l.icon && <Icon name={l.icon} className="mr-2 h-[18px] w-[18px]" />}
                   {l.label}
                 </Link>
               ))}

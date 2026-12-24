@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon, { IconBadge, type IconName } from "../../components/Icon";
 
 export const metadata: Metadata = {
   title: "연두교실 · 청소년 스킴보드 캠프 | 망남마을학교",
@@ -49,19 +50,19 @@ const DAYS = [
   },
 ];
 
-const METHODS = [
+const METHODS: { icon: IconName; title: string; body: string }[] = [
   {
-    icon: "📖",
+    icon: "book",
     title: "이론 강습",
     body: "스킴보드 장비와 역사, 서핑의 물리학과 파도의 이해, 사이드 슬립 원리를 먼저 익힙니다.",
   },
   {
-    icon: "🛹",
+    icon: "board",
     title: "지상 훈련",
     body: "밸런스 보드와 서프스케이트로 바다에 들어가기 전 균형과 자세를 몸에 익힙니다.",
   },
   {
-    icon: "🌊",
+    icon: "wave",
     title: "바다 실습",
     body: "플랫랜드 스킴보딩 → 서프 스킴보딩 → 바디보딩으로 단계를 밟아 실제 파도까지 나아갑니다.",
   },
@@ -76,7 +77,7 @@ export default function Page() {
           <p className="text-sm text-lime-700/70">
             <Link href="/village-school" className="hover:text-lime-800">망남마을학교</Link>
             <span className="mx-1.5">›</span>
-            <span className="font-semibold text-lime-700">🌱 연두교실 · 청소년</span>
+            <span className="font-semibold text-lime-700"><Icon name="sprout" className="mr-1 h-4 w-4 align-[-2px]" />연두교실 · 청소년</span>
           </p>
           <h1 className="mt-3 section-title text-lime-800">청소년 스킴보드 캠프</h1>
           <p className="mt-3 text-xl font-semibold text-lime-700">바다에서, 처음 — 9월 5일(토)·6일(일)</p>
@@ -119,7 +120,7 @@ export default function Page() {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {METHODS.map((m) => (
             <div key={m.title} className="card ring-lime-100">
-              <div className="text-2xl">{m.icon}</div>
+              <IconBadge name={m.icon} className="bg-lime-100 text-lime-700" />
               <h3 className="mt-2 font-bold text-lime-800">{m.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-sea-700">{m.body}</p>
             </div>
@@ -186,7 +187,7 @@ export default function Page() {
       <section id="apply" className="container-page pb-20 scroll-mt-8">
         <h2 className="section-title text-2xl sm:text-3xl text-lime-800">참가 신청</h2>
         <div className="mt-8 card bg-lime-50 ring-lime-200">
-          <h3 className="font-bold text-lime-800 text-lg">✅ 신청이 완료되었습니다</h3>
+          <h3 className="flex items-center gap-2 font-bold text-lime-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-lime-600" />신청이 완료되었습니다</h3>
           <p className="mt-2 text-sm leading-relaxed text-sea-800">
             연두교실(9/5~6 스킴보드 캠프)의 참가 신청 접수가 완료되었습니다.
             참가자분들께는 일정·준비물 안내를 개별 연락드립니다.

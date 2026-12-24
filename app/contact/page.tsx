@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Icon from "../components/Icon";
 
 export const metadata: Metadata = {
   title: "문의·제휴 | 망남마을협동조합",
@@ -30,7 +31,7 @@ export default function Page() {
             전화 문의는 제작·운영을 돕는 사회혁신교육원 대표전화로 받습니다.
           </p>
           <p className="mt-1 text-lg font-bold text-sea-900">
-            📞 <a href="tel:070-4196-4677" className="underline hover:text-sea-600">070-4196-4677</a>
+            <Icon name="phone" className="mr-1.5 h-5 w-5 align-[-3px] text-sea-600" /><a href="tel:070-4196-4677" className="underline hover:text-sea-600">070-4196-4677</a>
           </p>
         </div>
         <div className="card">

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import AdminShell, { Field, inputCls, Notice } from "../AdminShell";
 import { api, FileRef, fileSize, fileUrl, fmtDate, Meeting, today, uploadFile } from "../../lib/api";
+import Icon from "../../components/Icon";
 
 const KINDS = ["총회", "이사회", "운영회의", "분과회의", "기타"];
 
@@ -168,7 +169,7 @@ function Meetings() {
                     <li key={a.file_id} className="flex items-center gap-1 rounded-full bg-sea-50 px-3 py-1 text-sea-700 ring-1 ring-sea-100">
                       <a href={fileUrl(a.file_id, true)} className="hover:underline">{a.name}</a>
                       <span className="text-sea-400">{fileSize(a.size)}</span>
-                      <button type="button" onClick={() => setDraft({ ...draft, attachments: draft.attachments.filter((x) => x.file_id !== a.file_id) })} className="ml-1 text-red-500">✕</button>
+                      <button type="button" onClick={() => setDraft({ ...draft, attachments: draft.attachments.filter((x) => x.file_id !== a.file_id) })} className="ml-1 text-red-500"><Icon name="close" className="h-3.5 w-3.5 align-[-2px]" label="지우기" /></button>
                     </li>
                   ))}
                 </ul>
@@ -201,7 +202,7 @@ function Meetings() {
                   <span className="text-sea-500">{fmtDate(m.date)}</span>
                   {m.place && <span className="text-sea-500">· {m.place}</span>}
                   {m.published ? <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700">공개</span> : null}
-                  {m.attachments.length > 0 && <span className="text-sea-500">📎 {m.attachments.length}</span>}
+                  {m.attachments.length > 0 && <span className="inline-flex items-center gap-0.5 text-sea-500"><Icon name="clip" className="h-3.5 w-3.5" label="첨부" />{m.attachments.length}</span>}
                 </div>
                 <h3 className="mt-1 font-bold text-sea-900">{m.title}</h3>
                 {m.attendees && <p className="mt-1 text-xs text-sea-600">참석: {m.attendees}</p>}
@@ -234,7 +235,7 @@ function Meetings() {
                     <dd className="mt-1 flex flex-wrap gap-2">
                       {m.attachments.map((a) => (
                         <a key={a.file_id} href={fileUrl(a.file_id, true)} className="rounded-full bg-sea-50 px-3 py-1 text-xs text-sea-700 ring-1 ring-sea-100 hover:bg-sea-100">
-                          📎 {a.name}
+                          <Icon name="clip" className="mr-1 h-3.5 w-3.5 align-[-2px]" />{a.name}
                         </a>
                       ))}
                     </dd>

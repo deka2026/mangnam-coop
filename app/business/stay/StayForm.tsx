@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import Icon, { IconBadge, type IconName } from "../../components/Icon";
 
 /* 별달물멍잠자리 숙박 신청 폼.
    요금제 버튼을 고르면 아래 폼에 반영되고, 접수는 자체서버 /api/applications 로
    저장되어 운영진 텔레그램 알림방으로 즉시 전달된다. */
 
 const PLANS = [
-  { id: "one-night", icon: "🌙", name: "하룻밤", detail: "1박", price: "50,000원" },
-  { id: "several", icon: "🌊", name: "여러 날", detail: "6박", price: "200,000원" },
-  { id: "month", icon: "🏡", name: "한달쯤", detail: "30일", price: "400,000원" },
+  { id: "one-night", icon: "moon" as IconName, name: "하룻밤", detail: "1박", price: "50,000원" },
+  { id: "several", icon: "wave" as IconName, name: "여러 날", detail: "6박", price: "200,000원" },
+  { id: "month", icon: "home" as IconName, name: "한달쯤", detail: "30일", price: "400,000원" },
 ];
 
 export default function StayForm() {
@@ -66,7 +67,7 @@ export default function StayForm() {
   if (state === "done") {
     return (
       <div className="card bg-sea-50 ring-sea-200">
-        <h3 className="font-bold text-sea-800 text-lg">✅ 숙박 신청이 접수되었습니다</h3>
+        <h3 className="flex items-center gap-2 font-bold text-sea-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-sea-600" />숙박 신청이 접수되었습니다</h3>
         <p className="mt-2 text-sm text-sea-700">
           운영진에게 실시간으로 전달되었습니다. 빈 방 확인 후 남겨주신 연락처로 예약 확정과
           입금 안내를 드립니다.
@@ -91,12 +92,12 @@ export default function StayForm() {
                 : "hover:ring-sea-300"
             }`}
           >
-            <div className="text-2xl">{p.icon}</div>
+            <IconBadge name={p.icon} className={plan === p.id ? "bg-white text-sea-600" : "bg-sea-50 text-sea-600"} />
             <h3 className="mt-2 font-bold text-sea-800">{p.name}</h3>
             <p className="mt-1 text-sm text-sea-600">{p.detail}</p>
             <p className="mt-2 text-lg font-bold text-sea-900">{p.price}</p>
             <p className={`mt-2 text-xs font-semibold ${plan === p.id ? "text-sea-600" : "text-sea-400"}`}>
-              {plan === p.id ? "✓ 선택됨" : "선택하기"}
+              {plan === p.id ? <><Icon name="check" className="mr-1 h-4 w-4 align-[-3px]" />선택됨</> : "선택하기"}
             </p>
           </button>
         ))}

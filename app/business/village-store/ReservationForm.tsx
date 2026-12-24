@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Icon from "../../components/Icon";
 
 const MENU_ITEMS = [
   { id: "jeonbok-juk", name: "전복죽", desc: "완도 전복으로 끓인 대표 보양식" },
@@ -222,7 +223,7 @@ export default function ReservationForm() {
 
       {submitted && sent && (
         <div className="mt-6 rounded-xl bg-sea-50 ring-1 ring-sea-200 p-4">
-          <p className="text-sm font-semibold text-sea-800">✅ 예약 신청이 접수되었습니다</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-sea-800"><Icon name="checkCircle" className="h-5 w-5 text-sea-600" />예약 신청이 접수되었습니다</p>
           <p className="mt-1 text-sm text-sea-700">
             운영진에게 실시간으로 전달되었습니다. 확인 후 남겨주신 연락처로 예약 확정
             연락을 드립니다.
@@ -237,7 +238,7 @@ export default function ReservationForm() {
           </pre>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={handleCopy} className="btn-outline">
-              {copied ? "복사 완료 ✓" : "내용 복사하기"}
+              {copied ? <>복사 완료<Icon name="check" className="ml-1 h-4 w-4" /></> : "내용 복사하기"}
             </button>
             <a
               href="https://sakyowon.co.kr/#/ask"
