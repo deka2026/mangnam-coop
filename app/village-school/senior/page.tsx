@@ -93,7 +93,7 @@ export default function Page() {
       <section className="bg-teal-50 border-b border-teal-100">
         <div className="container-page py-16">
           <p className="text-sm text-teal-700/70">
-            <Link href="/village-school" className="hover:text-teal-800">망남마을학교</Link>
+            <Link href="/village-school" className="tap-inline hover:text-teal-800">망남마을학교</Link>
             <span className="mx-1.5">›</span>
             <span className="font-semibold text-teal-700"><Icon name="compass" className="mr-1 h-4 w-4 align-[-2px]" />푸른교실 · 양성과정</span>
           </p>

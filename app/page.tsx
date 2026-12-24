@@ -152,7 +152,7 @@ export default function Home() {
               망남 해변을 걸으며 쓰레기를 줍는 플로깅. 마을과 바다를 함께 돌보는
               가장 쉬운 참여입니다. 집게·장갑은 마을에서 준비합니다.
             </p>
-            <Link href="/plogging" className="mt-4 inline-block text-sea-600 font-medium hover:text-sea-800">신청하기 →</Link>
+            <Link href="/plogging" className="mt-2 inline-flex min-h-tap items-center text-sea-600 font-medium hover:text-sea-800">신청하기 →</Link>
           </div>
           <div data-fx="zoom" className="card overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -163,7 +163,7 @@ export default function Home() {
               별멍·달멍·물멍 — 불빛 적은 망남의 밤바다에서 아무것도 하지 않을 자유를.
               조용한 명당을 예약제로 안내합니다.
             </p>
-            <Link href="/mulmeong" className="mt-4 inline-block text-sea-600 font-medium hover:text-sea-800">예약하기 →</Link>
+            <Link href="/mulmeong" className="mt-2 inline-flex min-h-tap items-center text-sea-600 font-medium hover:text-sea-800">예약하기 →</Link>
           </div>
         </div>
       </section>

@@ -46,7 +46,7 @@ export default function Page() {
       <section className="bg-sea-50 border-b border-sea-100">
         <div className="container-page py-16">
           <p className="text-sm text-sea-500">
-            <Link href="/village-school" className="hover:text-sea-800">망남마을학교</Link>
+            <Link href="/village-school" className="tap-inline hover:text-sea-800">망남마을학교</Link>
             <span className="mx-1.5">›</span>
             <span className="font-semibold text-sea-700"><Icon name="wave" className="mr-1 h-4 w-4 align-[-2px]" />파란교실 · 청년</span>
           </p>

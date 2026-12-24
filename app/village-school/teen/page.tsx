@@ -78,7 +78,7 @@ export default function Page() {
       <section className="bg-lime-50 border-b border-lime-100">
         <div className="container-page py-16">
           <p className="text-sm text-lime-700/70">
-            <Link href="/village-school" className="hover:text-lime-800">망남마을학교</Link>
+            <Link href="/village-school" className="tap-inline hover:text-lime-800">망남마을학교</Link>
             <span className="mx-1.5">›</span>
             <span className="font-semibold text-lime-700"><Icon name="sprout" className="mr-1 h-4 w-4 align-[-2px]" />연두교실 · 청소년</span>
           </p>

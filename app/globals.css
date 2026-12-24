@@ -3,6 +3,35 @@
 @tailwind utilities;
 
 @layer base {
+  /* 2026-12-24 휴대폰 기준: 보조 글씨 14px 이상, 누르는 곳 44px 이상.
+     --sk-tap 은 서버가 싣는 공용 토큰(sk-tokens.css)이고, 없으면 44px 로 보인다. */
+  :root {
+    --fs-xs: 0.875rem;
+    --lh-xs: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --fs-xs: 0.75rem;
+      --lh-xs: 1rem;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    select,
+    textarea,
+    button,
+    summary {
+      min-height: var(--sk-tap, 44px);
+    }
+    button {
+      min-width: var(--sk-tap, 44px);
+    }
+    /* 문장 속 고리 — 줄 간격은 그대로 두고(인라인 위아래 안쪽 여백은 줄 높이에 안 들어간다) 누르는 영역만 키운다 */
+    a.underline:not([class*="flex"]),
+    a.tap-inline {
+      padding-block: 0.875rem;
+    }
+  }
   html {
     scroll-behavior: smooth;
   }

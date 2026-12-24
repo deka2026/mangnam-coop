@@ -67,7 +67,7 @@ export default function Sidebar() {
     <>
       {/* 모바일 상단바 */}
       <div className="lg:hidden sticky top-0 z-40 flex h-14 items-center justify-between border-b border-sea-100 bg-white/90 px-4 backdrop-blur">
-        <Link href="/" className="flex items-center gap-2 font-bold text-sea-800">
+        <Link href="/" className="flex min-h-tap items-center gap-2 font-bold text-sea-800">
           <Icon name="wave" className="h-6 w-6 text-sea-600" />
           <span>망남마을협동조합</span>
         </Link>

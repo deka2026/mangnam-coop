@@ -83,7 +83,7 @@ export default function RootLayout({
               <ul className="space-y-1">
                 {nav.map((n) => (
                   <li key={n.href}>
-                    <Link href={n.href} className="hover:text-sea-900">{n.label}</Link>
+                    <Link href={n.href} className="flex min-h-tap items-center hover:text-sea-900 lg:min-h-0">{n.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -91,9 +91,9 @@ export default function RootLayout({
             <div>
               <div className="font-semibold text-sea-800 mb-2">참여</div>
               <ul className="space-y-1">
-                <li><Link href="/plogging" className="hover:text-sea-900">플로깅 신청</Link></li>
-                <li><Link href="/mulmeong" className="hover:text-sea-900">별달물멍 스팟예약</Link></li>
-                <li><Link href="/contact" className="hover:text-sea-900">문의·제휴</Link></li>
+                <li><Link href="/plogging" className="flex min-h-tap items-center hover:text-sea-900 lg:min-h-0">플로깅 신청</Link></li>
+                <li><Link href="/mulmeong" className="flex min-h-tap items-center hover:text-sea-900 lg:min-h-0">별달물멍 스팟예약</Link></li>
+                <li><Link href="/contact" className="flex min-h-tap items-center hover:text-sea-900 lg:min-h-0">문의·제휴</Link></li>
               </ul>
             </div>
           </div>
@@ -109,11 +109,11 @@ export default function RootLayout({
                 사업자등록번호 397-82-00424 · 사업 : 교육, 컨설팅, IT
               </span>
               <span className="flex flex-wrap items-center gap-3">
-                <a href="https://sakyowon.co.kr/" className="inline-flex items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900"><Icon name="home" className="mr-1.5 h-4 w-4" />사교원 관계 사이트</a>
+                <a href="https://sakyowon.co.kr/" className="inline-flex min-h-tap items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900 lg:min-h-0"><Icon name="home" className="mr-1.5 h-4 w-4" />사교원 관계 사이트</a>
                 <span>지정기부금단체 등록 진행 중</span>
                 {/* 2026-12-24: 관리자 문 둘(마을학교 신청 관리·조합 운영관리)을 작은 「운영자」 고리 하나로.
                     마을학교 신청 관리(/village-school/admin)는 운영관리 화면 안에서 들어간다. */}
-                <Link href="/admin" rel="nofollow" className="inline-flex min-h-[44px] items-center px-1 text-sea-600 underline-offset-2 hover:text-sea-900 hover:underline sm:min-h-0">운영자</Link>
+                <Link href="/admin" rel="nofollow" className="inline-flex min-h-tap items-center px-1 text-sea-600 underline-offset-2 hover:text-sea-900 hover:underline lg:min-h-0">운영자</Link>
               </span>
             </div>
           </div>

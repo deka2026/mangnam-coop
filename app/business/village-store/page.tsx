@@ -35,7 +35,7 @@ const STORE_CATEGORIES: { title: string; icon: IconName; items: string }[] = [
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <span className="flex items-start gap-2">
-      <span className="mt-[0.1em] inline-flex h-[1.4em] w-[1.4em] shrink-0 items-center justify-center rounded-full bg-sea-100 text-[0.85em] font-bold text-sea-700" aria-hidden>
+      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sea-100 text-sm font-bold text-sea-700" aria-hidden>
         {n}
       </span>
       <span><span className="sr-only">{n}단계. </span>{children}</span>
