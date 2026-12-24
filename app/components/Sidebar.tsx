@@ -98,7 +98,7 @@ export default function Sidebar() {
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 font-bold text-sea-900"
+            className="flex min-h-tap items-center gap-2 font-bold text-sea-900"
           >
             <Icon name="wave" className="h-7 w-7 text-sea-600" />
             <span className="leading-tight">망남마을<br />협동조합</span>
