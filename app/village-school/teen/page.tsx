@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon, { IconBadge, type IconName } from "../../components/Icon";
+import { DayAccordion, FactGrid, Glance, countLabel } from "../Schedule";
 
 export const metadata: Metadata = {
   title: "연두교실 · 청소년 스킴보드 캠프 | 망남마을학교",
@@ -16,6 +17,8 @@ const FACTS = [
   { k: "준비물", v: "래시가드 또는 웨트슈트 (장비 대여)" },
   { k: "참가비", v: "추후 공지 · 문의 접수" },
 ];
+
+const fact = (k: string) => FACTS.find((f) => f.k === k)?.v ?? "";
 
 const DAYS = [
   {
@@ -86,6 +89,17 @@ export default function Page() {
             영상으로 내 자세를 보며 하루가 다르게 성장합니다. 마지막 날에는 스스로 파도를
             타고, 스킴보드 챌린지에서 실력을 겨룹니다.
           </p>
+          {/* 한눈 요약 — 아래 표·일정표에 있는 값 그대로 */}
+          <div className="mt-6 max-w-3xl">
+            <Glance
+              tone="lime"
+              items={[
+                { icon: "users", k: "대상", v: fact("대상") },
+                { icon: "calendar", k: "기간", v: fact("일정") },
+                { icon: "list", k: "횟수", v: countLabel(DAYS) },
+              ]}
+            />
+          </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#apply" className="inline-flex items-center justify-center rounded-md bg-lime-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-lime-700">
               신청 완료 안내
@@ -97,18 +111,9 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 한눈에 */}
-      <section className="container-page py-12">
-        <dl className="grid gap-px overflow-hidden rounded-2xl bg-lime-100 ring-1 ring-lime-100 sm:grid-cols-2 lg:grid-cols-3">
-          {FACTS.map((f) => (
-            <div key={f.k} className="bg-white px-5 py-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-lime-500">
-                {f.k}
-              </dt>
-              <dd className="mt-1 font-medium text-sea-900">{f.v}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* 그 밖의 안내 — 대상·일정은 위 한눈 요약에 있다 */}
+      <section className="container-page py-10">
+        <FactGrid tone="lime" facts={FACTS.filter((f) => f.k !== "대상" && f.k !== "일정")} />
       </section>
 
       {/* 운영 방식 */}
@@ -122,7 +127,7 @@ export default function Page() {
             <div key={m.title} className="card ring-lime-100">
               <IconBadge name={m.icon} className="bg-lime-100 text-lime-700" />
               <h3 className="mt-2 font-bold text-lime-800">{m.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-sea-700">{m.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-sea-700">{m.body}</p>
             </div>
           ))}
         </div>
@@ -133,27 +138,10 @@ export default function Page() {
         <h2 className="section-title text-2xl sm:text-3xl">이틀 커리큘럼</h2>
         <p className="section-sub">첫날은 플랫랜드에서 기초를, 둘째 날은 파도 위에서 — 챌린지와 수료식으로 마무리합니다.</p>
 
-        <div className="mt-8 space-y-8">
-          {DAYS.map((day) => (
-            <div key={day.label} className="card ring-lime-100">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="rounded-full bg-lime-600 px-3 py-1 text-xs font-bold text-white">
-                  {day.label}
-                </span>
-                <h3 className="text-xl font-bold text-lime-800">{day.theme}</h3>
-              </div>
-              <p className="mt-2 text-sm text-sea-700">{day.summary}</p>
-              <ul className="mt-5 space-y-4">
-                {day.sessions.map((s) => (
-                  <li key={s.title} className="border-l-2 border-lime-200 pl-4">
-                    <p className="font-medium text-sea-900">{s.title}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-sea-700">{s.desc}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <DayAccordion
+          tone="lime"
+          days={DAYS.map((d) => ({ ...d, sessions: d.sessions.map((x) => ({ key: x.title, ...x })) }))}
+        />
       </section>
 
       {/* 준비물 · 안전 */}
@@ -161,7 +149,7 @@ export default function Page() {
         <div className="grid gap-6 md:grid-cols-2">
           <div className="card ring-lime-100">
             <h2 className="font-bold text-lime-800 text-lg">준비물</h2>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sea-700">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-sea-700">
               <li>• 래시가드 또는 웨트슈트 (물에 젖어도 되는 옷)</li>
               <li>• 여벌 옷·수건·세면도구, 개인 상비약</li>
               <li>• 자외선 차단제, 아쿠아슈즈(선택)</li>
@@ -172,7 +160,7 @@ export default function Page() {
           </div>
           <div className="card bg-lime-50 ring-lime-200">
             <h2 className="font-bold text-lime-800 text-lg">안전이 먼저입니다</h2>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sea-800">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-sea-800">
               <li>• 첫 시간에 RDS·안전 교육을 하고, 자세가 준비된 만큼만 바다로 들어갑니다.</li>
               <li>• 응급조치가 가능한 안전요원이 상시 배치되고, 응급처치키트를 갖춥니다.</li>
               <li>• 미성년자는 참가 전 보호자 동의서(면책동의서)를 받습니다.</li>
@@ -188,16 +176,16 @@ export default function Page() {
         <h2 className="section-title text-2xl sm:text-3xl text-lime-800">참가 신청</h2>
         <div className="mt-8 card bg-lime-50 ring-lime-200">
           <h3 className="flex items-center gap-2 font-bold text-lime-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-lime-600" />신청이 완료되었습니다</h3>
-          <p className="mt-2 text-sm leading-relaxed text-sea-800">
+          <p className="mt-2 text-base leading-relaxed text-sea-800">
             연두교실(9/5~6 스킴보드 캠프)의 참가 신청 접수가 완료되었습니다.
             참가자분들께는 일정·준비물 안내를 개별 연락드립니다.
             다음 기수 소식은 마을학교 안내를 통해 알려드리겠습니다.
           </p>
-          <p className="mt-3 text-sm text-sea-700">
+          <p className="mt-3 text-base text-sea-700">
             문의가 있으시면 <Link href="/contact" className="underline hover:text-lime-800">문의 페이지</Link>를 이용해 주세요.
           </p>
         </div>
-        <p className="mt-6 text-xs text-sea-600">
+        <p className="mt-6 text-sm text-sea-600">
           신청 내용은 프로그램 운영·안전관리 목적으로만 사용합니다. 다른 교실이 궁금하시면{" "}
           <Link href="/village-school" className="underline hover:text-lime-800">
             마을학교 안내

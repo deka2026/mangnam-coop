@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "../../components/Icon";
+import { DayAccordion, FactGrid, Glance, countLabel } from "../Schedule";
 
 export const metadata: Metadata = {
   title: "푸른교실 · 양성과정 | 망남마을학교",
@@ -80,51 +81,10 @@ const CONSULT_DAYS = [
   },
 ];
 
-function DayCards({ days }: { days: typeof COACH_DAYS }) {
-  return (
-    <div className="mt-6 space-y-6">
-      {days.map((day) => (
-        <div key={day.label} className="card ring-teal-100">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="rounded-full bg-teal-600 px-3 py-1 text-xs font-bold text-white">
-              {day.label}
-            </span>
-            <h3 className="text-xl font-bold text-teal-800">{day.theme}</h3>
-          </div>
-          <ul className="mt-5 space-y-3">
-            {day.sessions.map((s) => (
-              <li
-                key={s.time + s.title}
-                className="grid gap-1 border-l-2 border-teal-200 pl-4 sm:grid-cols-[4rem_1fr] sm:gap-4"
-              >
-                <span className="text-sm font-semibold text-teal-600">{s.time}</span>
-                <div>
-                  <p className="font-medium text-sea-900">{s.title}</p>
-                  {s.desc && (
-                    <p className="mt-0.5 text-sm leading-relaxed text-sea-700">{s.desc}</p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function FactGrid({ facts }: { facts: typeof COACH_FACTS }) {
-  return (
-    <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl bg-teal-100 ring-1 ring-teal-100 sm:grid-cols-2 lg:grid-cols-3">
-      {facts.map((f) => (
-        <div key={f.k} className="bg-white px-5 py-4">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-teal-500">{f.k}</dt>
-          <dd className="mt-1 font-medium text-sea-900">{f.v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
+const fact = (facts: typeof COACH_FACTS, k: string) => facts.find((f) => f.k === k)?.v ?? "";
+const rest = (facts: typeof COACH_FACTS) => facts.filter((f) => f.k !== "대상" && f.k !== "일정");
+const toDays = (days: typeof COACH_DAYS) =>
+  days.map((d) => ({ ...d, sessions: d.sessions.map((x) => ({ key: x.time + x.title, ...x })) }));
 
 export default function Page() {
   return (
@@ -144,6 +104,27 @@ export default function Page() {
             가르치는 <strong>강사</strong>로, 마을에서는 햇빛소득사업을 이끄는{" "}
             <strong>컨설턴트</strong>로 — 9월, 두 개의 양성과정이 열립니다.
           </p>
+          {/* 한눈 요약 — 아래 표·일정표에 있는 값 그대로 */}
+          <div className="mt-6 grid max-w-4xl gap-3">
+            <Glance
+              tone="teal"
+              title="과정 1 · 스킴보드 강사양성 과정"
+              items={[
+                { icon: "users", k: "대상", v: fact(COACH_FACTS, "대상") },
+                { icon: "calendar", k: "기간", v: fact(COACH_FACTS, "일정") },
+                { icon: "list", k: "횟수", v: countLabel(COACH_DAYS) },
+              ]}
+            />
+            <Glance
+              tone="teal"
+              title="과정 2 · 햇빛소득마을 컨설턴트 양성 교육"
+              items={[
+                { icon: "users", k: "대상", v: fact(CONSULT_FACTS, "대상") },
+                { icon: "calendar", k: "기간", v: fact(CONSULT_FACTS, "일정") },
+                { icon: "list", k: "횟수", v: countLabel(CONSULT_DAYS) },
+              ]}
+            />
+          </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#coach" className="inline-flex items-center justify-center rounded-md bg-teal-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-teal-700">
               <Icon name="surf" className="mr-2 h-5 w-5" />강사양성 과정 (9/12~13)
@@ -165,9 +146,11 @@ export default function Page() {
           기존 3회차 레벨업 강습을 이틀에 압축한 집중 교육입니다. 지상훈련부터 파도타기,
           그리고 교수법 훈련까지 — 배운 것을 가르치는 마을학교 지도자로 성장합니다.
         </p>
-        <FactGrid facts={COACH_FACTS} />
-        <DayCards days={COACH_DAYS} />
-        <p className="mt-4 text-xs text-sea-500">
+        <div className="mt-6">
+          <FactGrid tone="teal" facts={rest(COACH_FACTS)} />
+        </div>
+        <DayAccordion tone="teal" days={toDays(COACH_DAYS)} />
+        <p className="mt-4 text-sm text-sea-500">
           ※ 이틀 과정을 하나로 묶은 수업으로, 부분 참석은 불가합니다.
         </p>
 
@@ -175,7 +158,7 @@ export default function Page() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="card ring-teal-100">
             <h3 className="font-bold text-teal-800 text-lg">준비물</h3>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sea-700">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-sea-700">
               <li>• 래시가드 또는 웨트슈트</li>
               <li>• 여벌 옷·수건·세면도구, 개인 상비약</li>
               <li className="text-teal-700">
@@ -185,7 +168,7 @@ export default function Page() {
           </div>
           <div className="card bg-teal-50 ring-teal-200">
             <h3 className="font-bold text-teal-800 text-lg">안전 · 리스크 대응</h3>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sea-800">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-sea-800">
               <li>• 강풍·해상 상황 기준 초과 시 실내 이론 교육으로 대체</li>
               <li>• 응급조치가 가능한 안전요원 배치, 면책동의서 사전 수령</li>
               <li>• 물때가 맞지 않으면 순서를 변경하여 진행</li>
@@ -207,11 +190,13 @@ export default function Page() {
             검토하고 이끌 수 있는 사람을 기릅니다. 이론 두 강의와 도구 실습 두 강의,
             그리고 참가자들이 서로를 알아가는 네트워킹까지 이틀 과정입니다.
           </p>
-          <FactGrid facts={CONSULT_FACTS} />
-          <DayCards days={CONSULT_DAYS} />
+          <div className="mt-6">
+            <FactGrid tone="teal" facts={rest(CONSULT_FACTS)} />
+          </div>
+          <DayAccordion tone="teal" days={toDays(CONSULT_DAYS)} />
           <div className="mt-6 card ring-teal-100">
             <h3 className="font-bold text-teal-800 text-lg">이런 것을 배웁니다</h3>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-sea-700">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-sea-700">
               <li>• 햇빛소득마을 사업의 구조와 주민참여 방식 — 왜 마을이 주인이 되는가</li>
               <li>• 사업 추진 단계별 핵심 검토사항 — 후보지·주민동의·조합 설립</li>
               <li>• <strong>SolaNavi</strong>(solanavi.kr)로 우리 마을 후보지를 직접 검토하는 실습</li>
@@ -226,16 +211,16 @@ export default function Page() {
         <h2 className="section-title text-2xl sm:text-3xl text-teal-800">과정 신청</h2>
         <div className="mt-8 card bg-teal-50 ring-teal-200">
           <h3 className="flex items-center gap-2 font-bold text-teal-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-teal-600" />신청이 완료되었습니다</h3>
-          <p className="mt-2 text-sm leading-relaxed text-sea-800">
+          <p className="mt-2 text-base leading-relaxed text-sea-800">
             푸른교실 두 과정(스킴보드 강사양성 9/12~13 · 햇빛소득마을 컨설턴트 9/19~20)의
             신청 접수가 완료되었습니다. 참가자분들께는 과정 안내를 개별 연락드립니다.
             다음 기수 소식은 마을학교 안내를 통해 알려드리겠습니다.
           </p>
-          <p className="mt-3 text-sm text-sea-700">
+          <p className="mt-3 text-base text-sea-700">
             문의가 있으시면 <Link href="/contact" className="underline hover:text-teal-800">문의 페이지</Link>를 이용해 주세요.
           </p>
         </div>
-        <p className="mt-6 text-xs text-sea-600">
+        <p className="mt-6 text-sm text-sea-600">
           신청 내용은 과정 운영·안전관리 목적으로만 사용합니다. 다른 교실이 궁금하시면{" "}
           <Link href="/village-school" className="underline hover:text-teal-800">
             마을학교 안내

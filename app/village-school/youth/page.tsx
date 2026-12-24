@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DAYS } from "../data";
 import Icon, { IconBadge, type IconName } from "../../components/Icon";
+import { DayAccordion, FactGrid, Glance, countLabel } from "../Schedule";
 
 export const metadata: Metadata = {
   title: "파란교실 (청년) | 망남마을학교",
@@ -36,6 +37,8 @@ const FACTS = [
   { k: "집결", v: "10/12(월) 오후 3시 · 망남리 교육문화스테이션" },
 ];
 
+const fact = (k: string) => FACTS.find((f) => f.k === k)?.v ?? "";
+
 export default function Page() {
   return (
     <>
@@ -56,6 +59,17 @@ export default function Page() {
             마을의 빈자리를 채우며, 서로의 자리를 만들어 주는 나흘입니다.
             회복은 혼자 하는 일이 아니라, 어딘가에 내 몫이 생길 때 일어납니다.
           </p>
+          {/* 한눈 요약 — 아래 표·일정표에 있는 값 그대로 */}
+          <div className="mt-6 max-w-3xl">
+            <Glance
+              tone="sea"
+              items={[
+                { icon: "users", k: "대상", v: fact("대상") },
+                { icon: "calendar", k: "기간", v: fact("일정") },
+                { icon: "list", k: "횟수", v: countLabel(DAYS) },
+              ]}
+            />
+          </div>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#apply" className="btn-primary">
               1기 종료 안내
@@ -67,18 +81,9 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 한눈에 */}
-      <section className="container-page py-12">
-        <dl className="grid gap-px overflow-hidden rounded-2xl bg-sea-100 ring-1 ring-sea-100 sm:grid-cols-2 lg:grid-cols-3">
-          {FACTS.map((f) => (
-            <div key={f.k} className="bg-white px-5 py-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-sea-400">
-                {f.k}
-              </dt>
-              <dd className="mt-1 font-medium text-sea-900">{f.v}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* 그 밖의 안내 — 대상·일정은 위 한눈 요약에 있다 */}
+      <section className="container-page py-10">
+        <FactGrid tone="sea" facts={FACTS.filter((f) => f.k !== "대상" && f.k !== "일정")} />
       </section>
 
       {/* 왜 완도 망남리인가 */}
@@ -98,7 +103,7 @@ export default function Page() {
             <div key={p.title} className="card">
               <IconBadge name={p.icon} />
               <h3 className="mt-2 font-bold text-sea-800">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-sea-700">{p.body}</p>
+              <p className="mt-2 text-base leading-relaxed text-sea-700">{p.body}</p>
             </div>
           ))}
         </div>
@@ -110,7 +115,7 @@ export default function Page() {
           <h2 className="font-bold text-sea-900 text-lg">
             빠질 수 있어야 참여할 수 있습니다
           </h2>
-          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-sea-800">
+          <ul className="mt-4 space-y-3 text-base leading-relaxed text-sea-800">
             <li>
               <strong>모든 세션에 빠질 권리가 있습니다.</strong> 신청서에서 미리 골라 둔
               프로그램은 대체 활동(혼자 걷기·전망쉼터 휴식·마을카페)으로 자동 전환됩니다.
@@ -139,46 +144,10 @@ export default function Page() {
           완도를 거닐고, 끊기지 않는 연결로 마무리합니다.
         </p>
 
-        <div className="mt-8 space-y-8">
-          {DAYS.map((day) => (
-            <div key={day.no} className="card">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="rounded-full bg-sea-600 px-3 py-1 text-xs font-bold text-white">
-                  {day.label}
-                </span>
-                <h3 className="text-xl font-bold text-sea-800">{day.theme}</h3>
-              </div>
-              <p className="mt-2 text-sm text-sea-700">{day.summary}</p>
-
-              <ul className="mt-5 space-y-4">
-                {day.sessions.map((s) => (
-                  <li
-                    key={s.id}
-                    className="grid gap-1 border-l-2 border-sea-100 pl-4 sm:grid-cols-[4.5rem_1fr] sm:gap-4"
-                  >
-                    <span className="text-sm font-semibold text-sea-500">{s.time}</span>
-                    <div>
-                      <p className="font-medium text-sea-900">
-                        {s.title}
-                        {s.optional && (
-                          <span className="ml-2 rounded bg-earth-100 px-1.5 py-0.5 text-xs font-normal text-earth-700">
-                            선택
-                          </span>
-                        )}
-                      </p>
-                      {s.desc && (
-                        <p className="mt-0.5 text-sm leading-relaxed text-sea-700">{s.desc}</p>
-                      )}
-                      {s.place && (
-                        <p className="mt-0.5 text-xs text-sea-500"><Icon name="pin" className="mr-1 h-3.5 w-3.5 align-[-2px]" label="장소" />{s.place}</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <DayAccordion
+          tone="sea"
+          days={DAYS.map((d) => ({ ...d, sessions: d.sessions.map((x) => ({ key: x.id, ...x })) }))}
+        />
       </section>
 
       {/* 사후관리 */}
@@ -191,19 +160,19 @@ export default function Page() {
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <div className="card">
             <p className="font-bold text-sea-800">종료 직후 1주</p>
-            <p className="mt-1 text-sm text-sea-700">
+            <p className="mt-1 text-base text-sea-700">
               사후 설문, 마을에서 찍은 기록물 공유, 기수 채팅방 유지
             </p>
           </div>
           <div className="card">
             <p className="font-bold text-sea-800">매월 1회 · 3회</p>
-            <p className="mt-1 text-sm text-sea-700">
+            <p className="mt-1 text-base text-sea-700">
               온라인 회고 모임, 네트워크 파티에서 나온 일자리 아이디어 점검
             </p>
           </div>
           <div className="card">
             <p className="font-bold text-sea-800">상시</p>
-            <p className="mt-1 text-sm text-sea-700">
+            <p className="mt-1 text-base text-sea-700">
               코디네이터의 안부 확인. 필요하면 사교원의 다음 프로그램·일자리 기회로 연결
             </p>
           </div>
@@ -214,18 +183,18 @@ export default function Page() {
       <section className="container-page pb-12">
         <div className="card">
           <h2 className="font-bold text-sea-900 text-lg">마을에도 남는 것이 있습니다</h2>
-          <p className="mt-3 text-sm leading-relaxed text-sea-700">
+          <p className="mt-3 text-base leading-relaxed text-sea-700">
             이 프로그램은 대부분 마을 안에서 진행됩니다. 
             하루의 자유여행은 무료 마을버스와 완도군 여행할인 제도를 활용할 수 있습니다.
           </p>
-          <p className="mt-3 text-sm text-sea-700">
+          <p className="mt-3 text-base text-sea-700">
             어촌신활력증진사업 기본계획의 운영 프로그램 사업 &mdash;{" "}
             <span className="font-medium">B1 망남 건강관리실</span>,{" "}
             <span className="font-medium">B2 망남 마을학교</span>,{" "}
             <span className="font-medium">B3 생산자 주도 유통체계</span> &mdash; 를 실제 운영으로
             연결하는 첫 기수입니다.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs">
+          <div className="mt-5 flex flex-wrap gap-2 text-sm">
             {[
               "교육문화스테이션",
               "망남활력스테이션",
@@ -253,12 +222,12 @@ export default function Page() {
 
         <div className="mt-8 card bg-sea-50 ring-sea-200">
           <h3 className="flex items-center gap-2 font-bold text-sea-800 text-lg"><Icon name="checkCircle" className="h-6 w-6 text-sea-600" />1기 신청 접수가 끝났습니다</h3>
-          <p className="mt-2 text-sm leading-relaxed text-sea-800">
+          <p className="mt-2 text-base leading-relaxed text-sea-800">
             파란교실 1기(10/12~10/15, 3박 4일) 과정을 마쳤습니다.
             다음 기수 소식은 마을학교 안내를 통해 알려 드리겠습니다.
           </p>
         </div>
-        <p className="mt-6 text-xs text-sea-600">
+        <p className="mt-6 text-sm text-sea-600">
           신청 내용은 프로그램 운영·안전관리 목적으로만 사용하며, 사업 종료 후 3개월 이내에
           파기합니다. 문의는{" "}
           <Link href="/contact" className="underline hover:text-sea-900">
