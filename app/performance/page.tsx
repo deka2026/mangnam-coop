@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api, ApiError, fmtDate, monthLabel, Post, PublicFinance, won } from "../lib/api";
 import { Attachments, Body } from "../components/PostView";
 import Icon from "../components/Icon";
+import EmptyState from "../components/EmptyState";
 
 function FinanceChart({ data }: { data: PublicFinance }) {
   const max = Math.max(1, ...data.months.map((m) => Math.max(m.income, m.expense)));
@@ -153,9 +154,17 @@ export default function PerformancePage() {
           {posts === null ? (
             <p className="mt-3 text-sm text-sea-600">불러오는 중…</p>
           ) : filtered.length === 0 ? (
-            <div className="card mt-3 text-sm text-sea-700">
-              아직 게시된 실적 자료가 없습니다. 조합 운영진이 자료를 올리면 이곳에 정리됩니다.
-            </div>
+            <EmptyState
+              icon="chart"
+              title="아직 게시된 실적 자료가 없습니다"
+              className="mt-3"
+              actions={[
+                { href: "/business/village-store", label: "마을 사업 둘러보기", primary: true },
+                { href: "/contact", label: "문의하기" },
+              ]}
+            >
+              조합 운영진이 자료를 올리면 이곳에 정리됩니다. 그동안 마을 사업 소개를 보시거나, 궁금한 점은 문의로 남겨 주세요.
+            </EmptyState>
           ) : (
             <ul className="mt-3 space-y-3">
               {filtered.map((p) => (

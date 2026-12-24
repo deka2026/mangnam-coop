@@ -6,6 +6,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { api, ApiError, fmtDate, Post, PublicMeeting } from "../lib/api";
 import { Attachments, Body } from "../components/PostView";
 import Icon from "../components/Icon";
+import EmptyState from "../components/EmptyState";
 
 function PostDetail({ id, onBack }: { id: string; onBack: () => void }) {
   const [post, setPost] = useState<Post | null>(null);
@@ -149,9 +150,16 @@ function DisclosureInner() {
       {posts === null ? (
         <p className="text-sm text-sea-600">불러오는 중…</p>
       ) : grouped.length === 0 ? (
-        <div className="card text-sm text-sea-700">
-          아직 게시된 공시 자료가 없습니다. 조합 운영진이 자료를 올리면 이곳에 정리됩니다.
-        </div>
+        <EmptyState
+          icon="clipboard"
+          title="아직 게시된 공시 자료가 없습니다"
+          actions={[
+            { href: "/performance", label: "사업 실적 보기", primary: true },
+            { href: "/contact", label: "문의하기" },
+          ]}
+        >
+          조합 운영진이 정관·총회 활동·결산 자료를 올리면 이곳에 정리됩니다. 필요한 자료가 있으면 문의로 알려 주세요.
+        </EmptyState>
       ) : (
         grouped.map(([c, list]) => (
           <section key={c}>

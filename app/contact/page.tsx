@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import Icon from "../components/Icon";
+import Link from "next/link";
+import Icon, { IconBadge, type IconName } from "../components/Icon";
 
 export const metadata: Metadata = {
   title: "문의·제휴 | 망남마을협동조합",
   description: "망남마을협동조합 사업·제휴·후원 문의 안내.",
 };
+
+// 문의 전에 바로 할 수 있는 일 — 이 사이트에 이미 있는 신청 화면으로 가는 길만 모은다.
+const SHORTCUTS: { href: string; icon: IconName; title: string; desc: string; cta: string }[] = [
+  { href: "/business/village-store", icon: "utensils", title: "마을식당 예약", desc: "이름·연락처·메뉴를 남기면 마을로 바로 전달됩니다.", cta: "예약하러 가기" },
+  { href: "/business/stay", icon: "night", title: "별달물멍잠자리 숙박", desc: "머물 기간을 고르고 숙박 신청을 남깁니다.", cta: "신청하러 가기" },
+  { href: "/plogging", icon: "broom", title: "플로깅 참여", desc: "망남 해변을 걸으며 쓰레기를 줍는 활동에 신청합니다.", cta: "신청하러 가기" },
+  { href: "/village-school", icon: "school", title: "망남마을학교", desc: "세 개의 교실 안내와 다음 기수 소식을 봅니다.", cta: "교실 보러 가기" },
+];
 
 export default function Page() {
   return (
@@ -48,6 +57,23 @@ export default function Page() {
           >
             사교원 홈페이지에서 문의 →
           </a>
+        </div>
+      </section>
+
+      <section className="container-page pb-16">
+        <h2 className="section-title text-2xl sm:text-3xl">이런 일은 여기서 바로 하실 수 있습니다</h2>
+        <p className="section-sub">예약·신청은 문의를 거치지 않고 각 화면에서 바로 남기실 수 있습니다.</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {SHORTCUTS.map((s) => (
+            <Link key={s.href} href={s.href} className="card group flex items-start gap-4 transition hover:ring-sea-300">
+              <IconBadge name={s.icon} />
+              <span className="min-w-0">
+                <span className="block text-lg font-bold text-sea-800 group-hover:text-sea-600">{s.title}</span>
+                <span className="mt-1 block leading-relaxed text-sea-700">{s.desc}</span>
+                <span className="mt-2 block font-semibold text-sea-600">{s.cta} →</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
     </>
