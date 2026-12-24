@@ -1,0 +1,76 @@
+# main 에 올리면 정적 빌드(out/)를 gh-pages 가지로 내보낸다.
+#
+# 왜: gh-pages 는 손으로 빌드해 올려 왔고(마지막 12-13), main 을 따라오지 않아
+#     12-21 스크롤 효과가 라이브에 없었다. 서버(sakyowon.co.kr/mangnam-coop/)는
+#     gh-pages 가지를 그대로 받아 간다(sakyowon-site/server/deploy-www.sh).
+# 산출물: 손 배포본과 같게 — `npm run build` 의 out/ 전체 + .nojekyll
+#     (next.config.js: output "export", basePath "/mangnam-coop", trailingSlash).
+# 처음 쓸 때: 저장소 Settings → Actions → General → Workflow permissions 가
+#     「Read and write」 이어야 gh-pages 에 올릴 수 있다(아래 permissions 로도 요청함).
+name: gh-pages 내보내기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: 정적 빌드
+        run: npm run build
+
+      - name: 산출물 확인
+        run: |
+          test -f out/index.html
+          test -d out/_next
+          touch out/.nojekyll
+
+      - name: gh-pages 가지로 올리기
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          MSG="배포본: main ${SHA::7} 자동 빌드"
+          REMOTE="$(git config --get remote.origin.url)"
+          WORK="$(mktemp -d)"
+          # 기존 gh-pages 이력을 잇는다(없으면 새로 만든다).
+          # checkout 이 넣어 둔 인증 헤더(저장소 로컬 설정)를 그대로 물려 쓴다.
+          cp -r .git "$WORK/.git"
+          cd "$WORK"
+          if git fetch --depth 1 origin gh-pages; then
+            git checkout -q -B gh-pages FETCH_HEAD
+          else
+            git checkout -q --orphan gh-pages
+          fi
+          git rm -rfq --cached . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$GITHUB_WORKSPACE/out/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "바뀐 것이 없어 올리지 않습니다."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "$MSG"
+          git push origin gh-pages
+          echo "올림: $MSG → $REMOTE"
