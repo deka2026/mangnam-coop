@@ -96,6 +96,13 @@ export default function AdminShell({
           <p className="font-semibold text-sea-600">조합 운영관리 · 운영진 전용</p>
           <h1 className="mt-2 section-title text-3xl">{title}</h1>
           {sub && <p className="section-sub">{sub}</p>}
+          {/* 2026-12-24: 바닥글 관리자 문을 「운영자」 하나로 줄이면서, 마을학교 신청 관리로 가는 길을 여기에 둔다
+              (그 화면은 확인 절차가 따로라 로그인 전에도 보이게 한다). */}
+          <p className="mt-3 text-sm">
+            <Link href="/village-school/admin" rel="nofollow" className="inline-flex min-h-[44px] items-center text-sea-700 underline hover:text-sea-900">
+              🎓 마을학교 신청 관리로 가기 →
+            </Link>
+          </p>
           {state && (
             <nav className="mt-6 flex flex-wrap gap-2">
               {ADMIN_TABS.map((t) => (

@@ -76,8 +76,9 @@ export default function RootLayout({
               <span className="flex flex-wrap items-center gap-3">
                 <a href="https://sakyowon.co.kr/" className="inline-flex items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900">🏠 사교원 관계 사이트</a>
                 <span>지정기부금단체 등록 진행 중</span>
-                <Link href="/village-school/admin" rel="nofollow" className="inline-flex items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900">🎓 마을학교 신청 관리</Link>
-                <Link href="/admin" rel="nofollow" className="inline-flex items-center rounded-full border border-sea-200 px-3 py-0.5 hover:bg-sea-50 hover:text-sea-900">🗂 조합 운영관리</Link>
+                {/* 2026-12-24: 관리자 문 둘(마을학교 신청 관리·조합 운영관리)을 작은 「운영자」 고리 하나로.
+                    마을학교 신청 관리(/village-school/admin)는 운영관리 화면 안에서 들어간다. */}
+                <Link href="/admin" rel="nofollow" className="inline-flex min-h-[44px] items-center px-1 text-sea-600 underline-offset-2 hover:text-sea-900 hover:underline sm:min-h-0">운영자</Link>
               </span>
             </div>
           </div>

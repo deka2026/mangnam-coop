@@ -54,7 +54,7 @@ export default function Sidebar() {
   };
 
   const linkClass = (href: string) =>
-    `block rounded-md px-3 py-2 text-sm transition-colors ${
+    `flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm transition-colors lg:min-h-0 ${
       isActive(href)
         ? "bg-sea-600 text-white font-semibold"
         : "text-sea-700 hover:bg-sea-50 hover:text-sea-900"
@@ -71,7 +71,7 @@ export default function Sidebar() {
         <button
           aria-label="메뉴 열기"
           onClick={() => setOpen(true)}
-          className="rounded-md p-2 text-sea-700 hover:bg-sea-50"
+          className="flex h-11 w-11 items-center justify-center rounded-md text-sea-700 hover:bg-sea-50"
         >
           <span className="text-xl">☰</span>
         </button>
@@ -103,7 +103,7 @@ export default function Sidebar() {
           <button
             aria-label="메뉴 닫기"
             onClick={() => setOpen(false)}
-            className="rounded-md p-1 text-sea-600 hover:bg-sea-50 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-md text-sea-600 hover:bg-sea-50 lg:hidden"
           >
             ✕
           </button>
@@ -141,7 +141,7 @@ export default function Sidebar() {
                 href={r.href}
                 target="_blank"
                 rel="noopener"
-                className={`block rounded-md px-3 py-2 text-sm text-sea-600 hover:bg-sea-50 ${
+                className={`flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm text-sea-600 hover:bg-sea-50 lg:min-h-0 ${
                   r.bold ? "font-bold" : ""
                 }`}
               >
@@ -151,6 +151,8 @@ export default function Sidebar() {
           </div>
         </nav>
 
+        {/* 2026-12-24 숨김: 이사장 결정 대기 — 기부 링크·계좌가 정해지기 전이라 「후원하기」 단추를 내린다.
+            /donation 쪽은 그대로 있다. 되살릴 때 아래 주석을 풀면 된다.
         <Link
           href="/donation"
           onClick={() => setOpen(false)}
@@ -158,6 +160,7 @@ export default function Sidebar() {
         >
           후원하기
         </Link>
+        */}
       </aside>
     </>
   );

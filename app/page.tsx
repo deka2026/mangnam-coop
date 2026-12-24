@@ -38,8 +38,10 @@ export default function Home() {
             마을에 일자리와 활력을 만듭니다.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
+            {/* 2026-12-24 숨김: 이사장 결정 대기 — 기부 링크·계좌가 정해지기 전이라 내린다(/donation 쪽은 그대로).
             <Link href="/donation" className="btn-primary">고향사랑기부로 함께하기</Link>
-            <Link href="/business/village-store" className="btn-outline">마을 사업 둘러보기</Link>
+            */}
+            <Link href="/business/village-store" className="btn-primary">마을 사업 둘러보기</Link>
           </div>
           </div>
           <figure className="m-0">
