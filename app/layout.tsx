@@ -3,7 +3,13 @@ import Link from "next/link";
 import Sidebar from "./components/Sidebar";
 import "./globals.css";
 
+// 공개 주소 — sakyowon.co.kr 아래 /mangnam-coop (next.config.js 의 basePath 와 같아야 한다)
+const SITE_URL = "https://sakyowon.co.kr/mangnam-coop";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
+  // 쪽마다 제 주소를 canonical 로(상대 "./" 는 그 쪽 경로 기준으로 풀린다)
+  alternates: { canonical: "./" },
   title: "망남마을협동조합",
   description:
     "마을식당·편의점, 별달물멍잠자리, 망남마을학교, 플로깅·별달물멍 — 망남마을협동조합의 지속가능한 마을경제.",
@@ -13,6 +19,26 @@ export const metadata: Metadata = {
       "마을식당·편의점, 별달물멍잠자리, 망남마을학교, 플로깅·별달물멍 — 지속가능한 마을경제.",
     type: "website",
     locale: "ko_KR",
+    url: "./",
+    siteName: "망남마을협동조합",
+    images: [{ url: `${SITE_URL}/img/mangnam-port-aerial-01.jpg`, alt: "하늘에서 본 망남 포구와 마을" }],
+  },
+};
+
+// 구조화 데이터 — 이 사이트에 이미 공개된 값만 적는다(전화·대표자·계좌는 정해지면 추가).
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "망남마을협동조합",
+  url: `${SITE_URL}/`,
+  description: "완도 망남생활권 주민이 함께 소유하고 함께 나누는 마을 자립 조직.",
+  image: `${SITE_URL}/img/mangnam-port-aerial-01.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "KR",
+    addressRegion: "전남광주통합특별시",
+    addressLocality: "완도군 완도읍",
+    streetAddress: "망남리",
   },
 };
 
@@ -37,6 +63,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         {/* 12-21 공용 스크롤 효과 — 수화가 끝난 뒤(load) 붙인다 */}
         <script dangerouslySetInnerHTML={{ __html: "addEventListener('load',function(){var f=document.createElement('script');f.src='https://sakyowon.co.kr/scroll-fx.js?v=20261221';document.body.appendChild(f)})" }} />
         <Sidebar />
