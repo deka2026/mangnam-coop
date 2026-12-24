@@ -29,6 +29,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
+      <head>
+        {/* 2026-12-24: tailwind.config.ts 가 선언한 Pretendard 를 실제로 부른다(망남 활력 사이트와 같은 방식) */}
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+        />
+      </head>
       <body>
         {/* 12-21 공용 스크롤 효과 — 수화가 끝난 뒤(load) 붙인다 */}
         <script dangerouslySetInnerHTML={{ __html: "addEventListener('load',function(){var f=document.createElement('script');f.src='https://sakyowon.co.kr/scroll-fx.js?v=20261221';document.body.appendChild(f)})" }} />
