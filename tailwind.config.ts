@@ -36,6 +36,21 @@ const config: Config = {
       fontFamily: {
         sans: ['"Pretendard"', '"Noto Sans KR"', 'system-ui', 'sans-serif'],
       },
+      // 2026-12-24 사교원 공용 토큰(sk-tokens.css)에 잇는다. 값이 같은 것만 — 토큰이 없으면(로컬) 대체값으로 보인다.
+      //   --sk-tap 44px        → min-h-tap / min-w-tap (누르는 곳 최소 크기)
+      //   --sk-radius-sm 8px   → rounded-lg (기존 0.5rem 과 같음)
+      //   --sk-radius 12px     → rounded-xl (기존 0.75rem 과 같음)
+      // 색(sea·earth)은 망남조합 자체 색이라 잇지 않는다. rounded-2xl(16px)은 --sk-radius-lg(20px)와 달라 그대로 둔다.
+      minHeight: { tap: "var(--sk-tap, 44px)" },
+      minWidth: { tap: "var(--sk-tap, 44px)" },
+      borderRadius: {
+        lg: "var(--sk-radius-sm, 0.5rem)",
+        xl: "var(--sk-radius, 0.75rem)",
+      },
+      // 가장 작은 글씨(text-xs): 휴대폰·태블릿에서는 14px, 넓은 화면에서는 기존 12px (globals.css 의 --fs-xs)
+      fontSize: {
+        xs: ["var(--fs-xs, 0.75rem)", { lineHeight: "var(--lh-xs, 1rem)" }],
+      },
     },
   },
   plugins: [],
