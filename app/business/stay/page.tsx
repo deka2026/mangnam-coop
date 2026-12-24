@@ -24,7 +24,7 @@ export default function Page() {
           </p>
           <figure className="mt-6 m-0 max-w-3xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img("mangnam-boat-cabin-sunset-01.jpg")} alt="노을빛이 드는 망남 어선" className="w-full max-h-[340px] object-cover rounded-2xl ring-1 ring-sea-100" />
+            <img data-fx="zoom" src={img("mangnam-boat-cabin-sunset-01.jpg")} alt="노을빛이 드는 망남 어선" className="w-full max-h-[340px] object-cover rounded-2xl ring-1 ring-sea-100" />
             <figcaption className="mt-2 text-xs text-sea-500">노을빛이 드는 망남 바다의 어선 (숙소 사진은 준비 중입니다)</figcaption>
           </figure>
           <div className="mt-5">
